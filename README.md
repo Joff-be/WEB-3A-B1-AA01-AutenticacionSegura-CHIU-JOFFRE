@@ -1,48 +1,101 @@
 # AA01 - Módulo integral de autenticación y seguridad
 
-Proyecto académico ASP.NET Core MVC con .NET 8, ASP.NET Core Identity, Entity Framework Core y SQL Server.
+Proyecto académico desarrollado con **ASP.NET Core MVC, .NET 8, ASP.NET Core Identity, Entity Framework Core y SQL Server**.
 
 ## Requisitos
-- Visual Studio 2022 con carga de trabajo ASP.NET y desarrollo web.
+
+- Visual Studio 2022.
+- Carga de trabajo ASP.NET y desarrollo web.
 - .NET 8 SDK.
-- SQL Server LocalDB o SQL Server.
-- Cuenta de correo con SMTP habilitado para probar recuperación real.
+- SQL Server.
+- SQL Server Management Studio (SSMS), opcional para administrar la base de datos.
 
-## Configuración
-1. Abre `AA01_AutenticacionSegura.csproj` en Visual Studio.
-2. Revisa `appsettings.json`. La cadena de conexión predeterminada usa `(localdb)\\MSSQLLocalDB`.
-3. En la terminal, dentro de la carpeta del proyecto, ejecuta:
+## 1. Abrir el proyecto
 
-```bash
-dotnet user-secrets init
-dotnet user-secrets set "Email:User" "TU_CORREO@gmail.com"
-dotnet user-secrets set "Email:Password" "TU_CONTRASENA_DE_APLICACION_GMAIL"
-dotnet user-secrets set "Email:From" "TU_CORREO@gmail.com"
-dotnet user-secrets set "AdminSeed:Password" "UnaClaveAdminSegura123!"
+1. Abre Visual Studio 2022.
+2. Selecciona **Abrir un proyecto o solución**.
+3. Busca el archivo `AA01_AutenticacionSegura.csproj`.
+4. Espera a que Visual Studio cargue el proyecto y sus dependencias.
+
+## 2. Configurar la cadena de conexión
+
+1. Abre el archivo `appsettings.json`.
+2. Busca la sección `ConnectionStrings`.
+3. Revisa la cadena de conexión llamada `DefaultConnection`.
+4. Modifica el servidor y el nombre de la base de datos según la instancia de SQL Server que tengas instalada.
+
+Ejemplo de configuración para SQL Server:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost;Database=AA01_AutenticacionSegura;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
 ```
 
-No uses la contraseña normal de Gmail. Usa una contraseña de aplicación y nunca publiques secretos.
+**Importante:** Si utilizas otra instancia de SQL Server, reemplaza `localhost` por el nombre de tu servidor. Por ejemplo, `localhost\\SQLEXPRESS` si esa es tu instancia.
 
-## Base de datos y ejecución
-```bash
-dotnet restore
-dotnet ef database update
-dotnet run
+## 3. Crear la base de datos en SQL Server
+
+1. En Visual Studio 2022, ingresa a **Herramientas → Administrador de paquetes NuGet → Consola del Administrador de paquetes**.
+2. En la opción **Proyecto predeterminado**, selecciona `AA01_AutenticacionSegura`.
+3. Ejecuta el siguiente comando:
+
+```powershell
+Update-Database
 ```
-Si no tienes `dotnet-ef`, instala la herramienta:
-```bash
-dotnet tool install --global dotnet-ef --version 8.0.11
-```
-También puedes abrir la Consola del Administrador de paquetes y ejecutar `Update-Database`.
 
-## Cuenta administradora inicial
-El seeding toma el nombre, correo y contraseña de `AdminSeed` en configuración. La contraseña debe establecerse mediante User Secrets como se indica arriba. El registro público asigna solamente el rol Cliente.
+4. Espera a que finalice la ejecución.
+5. Abre SQL Server Management Studio o el Explorador de objetos de SQL Server en Visual Studio.
+6. Conéctate a la instancia configurada en tu cadena de conexión.
+7. Actualiza la sección **Bases de datos** y verifica que aparezca `AA01_AutenticacionSegura`.
 
-## Correo de recuperación
-La recuperación usa SMTP real. En Gmail configura la verificación en dos pasos y genera una contraseña de aplicación. `Email:Port` es 587 y `Email:UseSsl` es false porque se usa STARTTLS en el servicio SMTP.
+Con este procedimiento se crea la base de datos y sus tablas utilizando las migraciones de Entity Framework Core.
 
-## Pruebas
-Verifica registro, correo duplicado, login/logout, bloqueo por intentos fallidos, recuperación y restablecimiento con token, cambio de contraseña, aislamiento de roles y sesión en incógnito. El envío SMTP y las pruebas de navegador deben verificarse en tu equipo.
+## 4. Ejecutar el sistema
 
-## Seguridad
-No guardes contraseñas, tokens ni claves SMTP en `appsettings.json` ni en Git. Los valores privados se suministran mediante User Secrets durante desarrollo y variables de entorno en despliegue.
+1. En Visual Studio, establece `AA01_AutenticacionSegura` como proyecto de inicio.
+2. Selecciona el navegador.
+3. Presiona **F5** o el botón **Iniciar**.
+4. Espera a que se abra la aplicación en el navegador.
+
+## 5. Cuenta administradora inicial
+
+El sistema cuenta con una configuración inicial para crear una cuenta administradora y asignarle el rol correspondiente.
+
+El registro público permite crear cuentas con el rol **Cliente**. El acceso a las funciones administrativas está reservado para el rol **Administrador**.
+
+## 6. Funcionalidades del sistema
+
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Autenticación mediante ASP.NET Core Identity.
+- Administración de roles y usuarios.
+- Validación de correo electrónico.
+- Recuperación y restablecimiento de contraseña.
+- Cambio de contraseña.
+- Bloqueo temporal por intentos fallidos.
+- Protección de páginas según el rol del usuario.
+
+## 7. Pruebas del sistema
+
+- Registrar un usuario nuevo.
+- Intentar registrar un correo que ya existe.
+- Iniciar y cerrar sesión.
+- Comprobar el bloqueo después de varios intentos fallidos.
+- Probar la recuperación y el restablecimiento de contraseña.
+- Cambiar la contraseña desde el perfil.
+- Verificar los permisos de los roles Cliente y Administrador.
+- Comprobar el funcionamiento de la sesión en una ventana de incógnito.
+
+## 8. Tecnologías utilizadas
+
+- C#
+- ASP.NET Core MVC
+- .NET 8
+- ASP.NET Core Identity
+- Entity Framework Core
+- SQL Server
+- Bootstrap
+- HTML, CSS y JavaScript
