@@ -1,0 +1,17 @@
+.registro-contenedor{min-height:78vh;display:flex;justify-content:center;align-items:center;padding:32px 14px;background:#f1f5f9}
+.registro-card{width:100%;max-width:560px;background:#fff;padding:36px;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 14px 40px rgba(15,23,42,.08)}
+.registro-icono{width:54px;height:54px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;border-radius:15px;background:#eaf1ff;color:#2563eb;font-size:29px}
+.registro-card h1{margin:0 0 8px;color:#0f172a;font-size:30px;font-weight:750}
+.registro-descripcion{margin:0 0 25px;color:#64748b;font-size:14px;line-height:1.6}
+.campo{margin-bottom:18px}.campo label{display:block;margin-bottom:8px;color:#334155;font-size:14px;font-weight:650}
+.registro-card .form-control{height:47px;border:1px solid #cbd5e1;border-radius:9px;padding:10px 13px;font-size:14px;box-shadow:none}
+.registro-card .form-control:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.password-contenedor{position:relative}.password-contenedor .form-control{padding-right:49px}
+.btn-ojo{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;padding:7px;border:0;background:transparent;color:#64748b;cursor:pointer}
+.btn-ojo:hover,.btn-ojo:focus{color:#2563eb}.ojo-icono{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ayuda-password{display:block;margin-top:8px;color:#64748b;font-size:12px;line-height:1.5}.mensaje-error{display:block;margin-top:5px;color:#dc2626;font-size:12px}
+.errores-validacion{margin-bottom:17px;padding:12px 15px;border:1px solid #fecaca;border-radius:9px;background:#fef2f2;color:#b91c1c;font-size:13px}.errores-validacion:empty{display:none}.errores-validacion ul{margin:0;padding-left:18px}
+.btn-registrar{width:100%;height:49px;margin-top:8px;border:0;border-radius:9px;background:#2563eb;color:white;font-size:15px;font-weight:650;cursor:pointer;transition:.2s}
+.btn-registrar:hover{background:#1d4ed8;transform:translateY(-1px);box-shadow:0 5px 14px rgba(37,99,235,.2)}.btn-registrar span{margin-left:7px;font-size:18px}
+.enlace-login{margin:22px 0 0;text-align:center;color:#64748b;font-size:13px}.enlace-login a{color:#2563eb;font-weight:650;text-decoration:none}.enlace-login a:hover{text-decoration:underline}
+@media(max-width:600px){.registro-card{padding:25px 20px}.registro-card h1{font-size:26px}}

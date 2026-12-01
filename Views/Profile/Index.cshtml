@@ -1,0 +1,2 @@
+@model ApplicationUser
+<h2>Mi perfil</h2><div class="card form-card"><div class="card-body"><p><strong>Nombre:</strong> @Model.FullName</p><p><strong>Correo:</strong> @Model.Email</p><p><strong>Cuenta:</strong> @(Model.IsEnabled?"Habilitada":"Deshabilitada")</p><p><strong>Fecha de registro:</strong> @Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p><a class="btn btn-primary" asp-action="ChangePassword">Cambiar contraseña</a></div></div>

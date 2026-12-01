@@ -1,0 +1,154 @@
+
+@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<div class="auth-pagina">
+    <div class="auth-fondo-decoracion"></div>
+
+    <section class="auth-card registro-card">
+
+        <div class="auth-encabezado">
+            <div class="registro-icono">✦</div>
+
+            <span class="auth-etiqueta">AA01 | SEGURIDAD</span>
+
+            <h1>Crear cuenta</h1>
+
+            <p class="registro-descripcion">
+                Regístrate para acceder al sistema de mantenimiento automotriz.
+            </p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post"
+              class="formulario-registro">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All"
+                 class="errores-validacion"
+                 role="alert"></div>
+
+            <div class="campo">
+                <label asp-for="FullName">Nombre completo</label>
+
+                <input asp-for="FullName"
+                       class="form-control"
+                       placeholder="Ingresa tu nombre completo"
+                       autocomplete="name" />
+
+                <span asp-validation-for="FullName"
+                      class="mensaje-error"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Email">Correo electrónico</label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="ejemplo@correo.com"
+                       autocomplete="email" />
+
+                <span asp-validation-for="Email"
+                      class="mensaje-error"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Password">Contraseña</label>
+
+                <div class="password-contenedor">
+                    <input asp-for="Password"
+                           id="Password"
+                           class="form-control"
+                           type="password"
+                           placeholder="Crea una contraseña"
+                           autocomplete="new-password" />
+
+                    <button type="button"
+                            class="btn-ojo"
+                            data-password-target="Password"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false">
+
+                        <svg class="ojo-icono"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <span asp-validation-for="Password"
+                      class="mensaje-error"></span>
+
+                <small class="ayuda-password">
+                    Mínimo 8 caracteres, una mayúscula, una minúscula,
+                    un número y un símbolo.
+                </small>
+            </div>
+
+            <div class="campo">
+                <label asp-for="ConfirmPassword">
+                    Confirmar contraseña
+                </label>
+
+                <div class="password-contenedor">
+                    <input asp-for="ConfirmPassword"
+                           id="ConfirmPassword"
+                           class="form-control"
+                           type="password"
+                           placeholder="Repite tu contraseña"
+                           autocomplete="new-password" />
+
+                    <button type="button"
+                            class="btn-ojo"
+                            data-password-target="ConfirmPassword"
+                            aria-label="Mostrar confirmación de contraseña"
+                            aria-pressed="false">
+
+                        <svg class="ojo-icono"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <span asp-validation-for="ConfirmPassword"
+                      class="mensaje-error"></span>
+            </div>
+
+            <button type="submit" class="btn-registrar">
+                Crear mi cuenta
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="enlace-login">
+                ¿Ya tienes una cuenta?
+                <a asp-controller="Account" asp-action="Login">
+                    Inicia sesión
+                </a>
+            </p>
+        </form>
+
+        <div class="auth-pie">
+            Instituto Superior Tecnológico Cordillera
+        </div>
+
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/registro.js" asp-append-version="true"></script>
+}

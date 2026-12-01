@@ -1,0 +1,145 @@
+
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="auth-pagina">
+    <div class="auth-fondo-decoracion"></div>
+
+    <section class="auth-card login-card">
+
+        <div class="auth-encabezado">
+            <div class="login-icono">🔐</div>
+
+            <span class="auth-etiqueta">AA01 | SEGURIDAD</span>
+
+            <h1>Bienvenido</h1>
+
+            <p class="login-descripcion">
+                Ingresa tus credenciales para acceder al sistema.
+            </p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post"
+              class="formulario-login">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="returnUrl"
+                   value="@ViewBag.ReturnUrl" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="errores-validacion"
+                 role="alert"></div>
+
+            <div class="campo">
+                <label asp-for="Email">Correo electrónico</label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Ingresa tu correo electrónico"
+                       autocomplete="username" />
+
+                <span asp-validation-for="Email"
+                      class="mensaje-error"></span>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Password">Contraseña</label>
+
+                <div class="password-contenedor">
+                    <input asp-for="Password"
+                           id="LoginPassword"
+                           class="form-control"
+                           type="password"
+                           placeholder="Ingresa tu contraseña"
+                           autocomplete="current-password" />
+
+                    <button type="button"
+                            class="btn-ojo"
+                            data-password-target="LoginPassword"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false">
+
+                        <svg class="ojo-icono"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <span asp-validation-for="Password"
+                      class="mensaje-error"></span>
+            </div>
+
+            <div class="login-opciones">
+                <div class="form-check">
+                    <input asp-for="RememberMe"
+                           class="form-check-input" />
+
+                    <label asp-for="RememberMe"
+                           class="form-check-label">
+                        Recordarme
+                    </label>
+                </div>
+
+                <a asp-controller="Account"
+                   asp-action="ForgotPassword">
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </div>
+
+            <button type="submit" class="btn-login">
+                Iniciar sesión
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="enlace-registro">
+                ¿Todavía no tienes una cuenta?
+                <a asp-controller="Account" asp-action="Register">
+                    Regístrate aquí
+                </a>
+            </p>
+
+        </form>
+
+        <div class="auth-pie">
+            Instituto Superior Tecnológico Cordillera
+        </div>
+
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.querySelectorAll("[data-password-target]").forEach(boton => {
+            boton.addEventListener("click", function () {
+                const id = this.getAttribute("data-password-target");
+                const campo = document.getElementById(id);
+
+                if (!campo) return;
+
+                const mostrar = campo.type === "password";
+
+                campo.type = mostrar ? "text" : "password";
+
+                this.setAttribute("aria-pressed", mostrar);
+                this.setAttribute(
+                    "aria-label",
+                    mostrar ? "Ocultar contraseña" : "Mostrar contraseña"
+                );
+            });
+        });
+    </script>
+}
